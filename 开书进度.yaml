@@ -27,26 +27,27 @@ steps:
     commons_sha1: {status: done}
     vol_split: {status: done, note: "开书包/分册计划.json；窄条（h<2000／w<1500）12-07 扫先行册 0"}
     source_register: {status: done, note: "全部册 r001（12-04 登记，12-07 实查）"}
-    cos_tier: {status: done, note: "12-07 全书 7 册：补页面范围旁车、1600 宽 1-bit WebP 上传、cos-check 过；册 03 首传断连，同日重传（用户 12-07 放行）"}
+    cos_tier: {status: done, note: "12-07 全书 7 册：补页面范围旁车、1600 宽 1-bit WebP 上传、cos-check 过；册 03 首传断连，同日重传并查过（用户 12-07 放行）"}
   1d:
     reference: {status: done}
     corpus_pins: {status: done, note: "页钉位 1526/1538"}
   1e:
     layout: {status: pending, file: layout_profile.yaml, note: "仍是空模板"}
-    page_kinds: {status: partial, note: "未钉单页写了 cover；卷首目录 p1–30 放行 90.1% 没单独声明；p84 等 8 整页首末格版式不符（见体检单）"}
+    page_kinds: {status: partial, note: "未钉单页写了 cover；卷首目录 p1–30 放行 90.1% 没单独声明；两先行册都有十来个整页首末格版式不符（见体检单）"}
     row_layout: {status: done}
     checkup: {status: done, file: 经验/实验记录/2026-12-04-开书体检单.md, target_pending_rate: "0.3%（Sheldon 12-04 定）"}
   1f:
     borrow_run:
-      status: partial
+      status: done
       note: "本机沙箱：cv v0.10.31 检出＋guji_default，借 glyphlib-wyg-v1，auto_backfill／online_lists 关，不存包、不推库；无人裁事件"
       runs:
         "01": {pages: 202, cells: 26791, admit_rate: 98.36%, body_rate: 98.36%, pending: 439, no_align_pages: 0, seg_check_cols: 224}
+        "04": {pages: 198, cells: 29200, admit_rate: 98.30%, body_rate: 98.30%, pending: 495, no_align_pages: 0, seg_check_cols: 231}
     glyph_review: {status: pending}
     book_text_entry: {status: pending}
 
 dashboard:
   as_of: 2026-12-07
-  now: "先行册借库首跑（沙箱）完成 01；未跑 04；第一步出口放行线已过（放行 ≥90%、正文 ≥95%）"
-  next: "卷首目录页声明页型或写 row_segment.blank_column_grid 后重切；首批人审（四种快审页）；人审入库后再重跑"
+  now: "先行册借库首跑（沙箱）完成 01,04；第一步出口放行线已过（放行 ≥90%、正文 ≥95%）"
+  next: "先查整页版式不符（册 01 p84 等、册 04 p25、41、82 等）是版框上下端还是格位表问题；卷首目录页声明页型或写 row_segment.blank_column_grid 后重切；首批人审（四种快审页）；人审入库后再重跑"
   block: "首跑只在沙箱：人裁／产物包没推、没标 main；中心库 workspace.yaml 没写 glyph_lib.auto_backfill: false（沙箱用环境变量关）"
